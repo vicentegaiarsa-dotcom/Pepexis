@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pepexis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#007aff">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <button id="installAppBtn" style="display:none;">📱 Instalar App</button>
+  <div class="hdr-brand">
+    <div class="brand-logo">P</div>
+    <span class="brand-name">Pepexis<span class="brand-beta">BETA</span></span>
+  </div>
+  <div class="hdr-main">
+    <div class="hdr-l">
+      <button class="icon-btn" onclick="toggleSB()" aria-label="Menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <nav class="bc" id="bc"></nav>
+    </div>
+    <div class="hdr-r">
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Tema">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sb" id="sb">
+    <div class="sb-section">
+      <button class="sb-section-header" onclick="toggleSection(this)">
+        <span>Seções</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="sb-section-content">
+        <button class="sb-item" data-page="atividades" onclick="nav('atividades')">
+          <span>🗂️</span><span class="lbl">Atividades</span>
+        </button>
+        <button class="sb-item" data-page="grade" onclick="nav('grade')">
+          <span>📅</span><span class="lbl">Grade de Aulas</span>
+        </button>
+        <button class="sb-item" data-page="materiais" onclick="nav('materiais')">
+          <span>📂</span><span class="lbl">Meus Materiais</span>
+        </button>
+      </div>
+    </div>
+    <div class="sb-section" id="visualizarSection">
+      <button class="sb-section-header" onclick="toggleSection(this)">
+        <span>Visualizar</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="sb-section-content">
+        <button class="sb-item" data-view="kanban" onclick="setAtivView('kanban')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="10" rx="1"/>
+          </svg>
+          <span class="lbl">Quadro Kanban</span>
+        </button>
+        <button class="sb-item" data-view="dashboard" onclick="setAtivView('dashboard')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span class="lbl">Painel</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="main">
+    <div class="fb" id="fb"></div>
+    <div id="content"></div>
+  </main>
+</div>
+
+<!-- Modal de Confirmação -->
+<div id="confirmModal" class="confirm-modal hidden" role="dialog" aria-modal="true">
+  <div class="confirm-box">
+    <p id="confirmText" class="confirm-text">Tem certeza?</p>
+    <div class="confirm-actions">
+      <button id="confirmNo" class="btn btn-g">Cancelar</button>
+      <button id="confirmYes" class="btn btn-d">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Input oculto para importação do Notion -->
+<input type="file" id="importNotion" accept=".csv,.json" style="display:none">
+
+<script src="app.js"></script>
+</body>
+</html>
