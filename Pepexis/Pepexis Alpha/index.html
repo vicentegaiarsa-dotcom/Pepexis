@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoNotion — Espaço de trabalho</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <button type="button" class="menu-btn" onclick="toggleSidebar()" aria-label="Alternar menu">☰</button>
+            <div class="logo">
+                <span class="logo-mark">◆</span>
+                <h1>AutoNotion</h1>
+            </div>
+            <nav class="breadcrumbs" id="breadcrumbs" aria-label="Navegação"></nav>
+        </div>
+        <div class="header-right">
+            <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Tema">🌙</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-section">
+                <span class="sidebar-heading">Bases</span>
+                <div id="sidebar-bases" class="sidebar-list"></div>
+                <button type="button" class="sidebar-add" onclick="showNewBaseModal()">+ Nova base</button>
+            </div>
+            <div class="sidebar-section">
+                <span class="sidebar-heading">Visualizar</span>
+                <div class="nav-items">
+                    <button type="button" class="nav-item" data-view="database" onclick="setView('database')">📋 Quadro</button>
+                    <button type="button" class="nav-item" data-view="dashboard" onclick="setView('dashboard')">📈 Painel</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div id="feedback" class="feedback" style="display: none;" role="status"></div>
+            <div id="content"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
